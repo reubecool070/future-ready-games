@@ -63,15 +63,21 @@ function show() {
 }
 
 function hub() {
-  const grid = h('div', { class: 'body', style: { display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '24px', alignContent: 'start' } });
-  ORDER.forEach((id, i) => {
-    const g = GAMES[id];
-    grid.append(h('a', { href: '#' + id, class: 'card fade ' + (i % 2 ? 'cut-tr' : 'cut-bl'), style: { padding: '28px', height: '300px', display: 'flex', flexDirection: 'column', gap: '14px', textDecoration: 'none', color: 'inherit', animationDelay: i * 40 + 'ms' } },
-      h('span', { style: { width: '88px', height: '88px', borderRadius: '50%', background: i % 3 ? 'var(--sky)' : 'var(--lime)', display: 'grid', placeItems: 'center', color: 'var(--blue)' } }, icon(g.icon, 44)),
-      h('span', { class: 'tag mute', style: { font: '600 16px var(--b)', letterSpacing: '.12em', textTransform: 'uppercase' } }, g.tag),
-      h('span', { style: { font: '600 30px/1.15 var(--h)' } }, g.title)));
+  const body = h('div', { class: 'body', style: { display: 'flex', flexDirection: 'column', gap: '14px' } });
+  [1, 2].forEach(day => {
+    const ids = ORDER.filter(id => (GAMES[id].day || 1) === day);
+    const grid = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '18px' } });
+    ids.forEach((id, i) => {
+      const g = GAMES[id];
+      grid.append(h('a', { href: '#' + id, class: 'card fade ' + (i % 2 ? 'cut-tr' : 'cut-bl'), style: { padding: '0 26px', height: '128px', display: 'flex', alignItems: 'center', gap: '20px', textDecoration: 'none', color: 'inherit', animationDelay: i * 40 + 'ms' } },
+        h('span', { style: { width: '72px', height: '72px', borderRadius: '50%', background: day === 1 ? 'var(--sky)' : 'var(--lime)', display: 'grid', placeItems: 'center', color: 'var(--blue)', flex: 'none' } }, icon(g.icon, 36)),
+        h('span', { style: { display: 'flex', flexDirection: 'column', gap: '4px' } },
+          h('span', { class: 'mute', style: { font: '600 14px var(--b)', letterSpacing: '.12em', textTransform: 'uppercase' } }, g.tag),
+          h('span', { style: { font: '600 24px/1.15 var(--h)' } }, g.title))));
+    });
+    body.append(h('div', { style: { font: '600 18px var(--b)', letterSpacing: '.2em', color: 'var(--blue)', marginTop: day === 2 ? '10px' : 0 } }, 'DAY ' + day), grid);
   });
-  stage.append(header('Day 1 games', null, null), grid, footer());
+  stage.append(header('Future Ready games', null, null), body, footer());
 }
 
 addEventListener('resize', fit);
